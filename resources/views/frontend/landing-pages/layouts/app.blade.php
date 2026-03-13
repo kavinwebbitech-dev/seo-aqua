@@ -9,7 +9,7 @@
     <meta name="author" content="">
 
     <title>Intellect Aqua Private Limited Coimbatore</title>
-    <link rel="icon" type="image/webp" href="images/new-images/favicon.webp">
+    <link rel="icon" type="image/webp" href="{{ asset('frontend/landing/assets/images/new-images/favicon.webp') }}">
     <!-- CSS FILES -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
