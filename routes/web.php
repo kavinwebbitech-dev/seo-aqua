@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SitemapRobotsController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Admin\JobController;
+use App\Http\Controllers\Admin\TestimonialController;
 use Illuminate\Support\Facades\Artisan;
 
 Route::get('/', function () {
@@ -257,9 +258,10 @@ Route::controller(HomeController::class)->group(function () {
     Route::get('/faq', 'faq')->name('faq');
     Route::get('/blog', 'blog')->name('blog');
     Route::post('/job-apply', 'jobApply')->name('job.apply');
-    Route::get('/service-details/{id}', 'serviceDetail')->name('service.detail');
+    Route::get('/service-details/{slug}', 'serviceDetail')->name('service.detail');
     Route::get('/blog/detail/{id}', 'blogDetail')->name('blog.detail');
     Route::post('/enquriy/store', 'enquiryStore')->name('enquiry.store');
+    Route::get('/testimonial', 'testimonialPage')->name('testimonial');
 });
 
 // Admin routes
@@ -284,6 +286,14 @@ Route::middleware(['admin'])->prefix('admin')->group(function () {
     });
 
     Route::get('/jobs', [JobController::class, 'index'])->name('jobs.index');
+    Route::post('/jobs/{id}', [JobController::class, 'destroy'])->name('jobs.destroy');
+
+    Route::get('/testimonial', [TestimonialController::class, 'index'])->name('testimonial.index');
+    Route::get('/testimonial/create', [TestimonialController::class, 'create'])->name('testimonial.create');
+    Route::post('/testimonial/store', [TestimonialController::class, 'store'])->name('testimonial.store');
+    Route::get('/testimonial/edit/{id}', [TestimonialController::class, 'edit'])->name('testimonial.edit');
+    Route::post('/testimonial/update/{id}', [TestimonialController::class, 'update'])->name('testimonial.update');
+    Route::delete('/testimonial/delete/{id}', [TestimonialController::class, 'delete'])->name('testimonial.delete');
 
     Route::prefix('settings')->name('setting.')->controller(SettingController::class)->group(function () {
         Route::get('/', 'index')->name('index');

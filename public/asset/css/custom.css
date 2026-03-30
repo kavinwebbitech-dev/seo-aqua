@@ -11433,3 +11433,88 @@ header.main-header.header-gold {
 a{
 	text-decoration: none !important;
 }
+.testimonial-page {
+  padding: 60px 0px;
+  background: #f4f9fb;
+  font-family: 'Poppins', sans-serif;
+} 
+    
+/* Grid */
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 50px
+}
+
+
+/* Card */
+.testimonial-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  transition: 0.3s;
+  position: relative;
+}
+
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+}
+
+
+/* Quote Icon */
+.testimonial-card::before {
+  content: "“";
+  font-size: 60px;
+  color: #00a8b5;
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  opacity: 0.2;
+}
+
+
+/* Text */
+.testimonial-card p {
+  color: #444;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+
+/* Name */
+.testimonial-card h4 {
+  margin: 0;
+  color: #0a2c3d;
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+
+/* Role */
+.testimonial-card span {
+  font-size: 14px;
+  color: #888;
+}
+
+
+/* Responsive */
+@media (max-width: 992px) {
+  .testimonial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+@media (max-width: 600px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .section-header h1 {
+    font-size: 26px;
+  }
+}

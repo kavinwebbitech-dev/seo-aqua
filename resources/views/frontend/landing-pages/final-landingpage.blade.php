@@ -128,7 +128,8 @@
                             @foreach ($services as $service)
                                 <li class="{{ $loop->first ? 'active' : '' }}">
                                     <span>
-                                        <a href="{{ route('service.detail', encrypt($service->id)) }}">
+                                        <a
+                                            href="{{ route('service.detail', $service->slug ?? Str::slug($service->name)) }}">
                                             {{ $service->name }}
                                         </a>
                                     </span>

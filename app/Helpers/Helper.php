@@ -4,21 +4,21 @@ use App\Models\Notification;
 use App\Models\Setting;
 use App\Models\UniqueVisitor;
 
-if (!function_exists('increaseWebsiteVisits')) {
-    function increaseWebsiteVisits($ip)
-    {
-        $visitor = UniqueVisitor::firstOrCreate(['ip' => $ip]);
+// if (!function_exists('increaseWebsiteVisits')) {
+//     function increaseWebsiteVisits($ip)
+//     {
+//         $visitor = UniqueVisitor::firstOrCreate(['ip' => $ip]);
 
-        if ($visitor->wasRecentlyCreated) {
-            $setting = Setting::firstOrCreate(
-                ['key' => 'website_visits'],
-                ['value' => 0]
-            );
+//         if ($visitor->wasRecentlyCreated) {
+//             $setting = Setting::firstOrCreate(
+//                 ['key' => 'website_visits'],
+//                 ['value' => 0]
+//             );
 
-            $setting->increment('value');
-        }
-    }
-}
+//             $setting->increment('value');
+//         }
+//     }
+// }
 
 if (!function_exists('storeNotification')) {
 

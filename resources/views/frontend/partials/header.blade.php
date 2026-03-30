@@ -69,7 +69,8 @@
                                             </li>
                                             <li class="nav-item"><a class="nav-link"
                                                     href="{{ route('water-softener') }}">Water Softening Plant</a></li>
-                                            <li class="nav-item"><a class="nav-link" href="#0">Water Treatment
+                                            <li class="nav-item"><a class="nav-link" href="{{ route('stp') }}">Water
+                                                    Treatment
                                                     Plant</a></li>
                                             <li class="nav-item"><a class="nav-link"
                                                     href="{{ route('ultra-filter') }}">Ultra Filtration Plant</a></li>
@@ -190,10 +191,12 @@
                                     <li class="nav-item"><a class="nav-link" href="{{ route('faq') }}">FAQ</a></li>
                                     <li class="nav-item"><a class="nav-link"
                                             href="{{ route('gallery') }}">Gallery</a></li>
-                                    <li class="nav-item"><a class="nav-link" href="{{ route('vlog') }}">Vlog</a>
-                                    </li>
+                                    <li class="nav-item"><a class="nav-link" href="{{ route('vlog') }}">Vlog</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="{{ route('testimonial') }}">Testimonial</a></li>
                                 </ul>
                             </li>
+                            <li class="nav-item d-lg-none d-block"><a class="nav-link"
+                                    href="{{ route('contact') }}">Contact Us </a></li>
                         </ul>
                     </div>
 

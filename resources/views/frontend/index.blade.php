@@ -80,7 +80,7 @@
                             </div>
                         </div>
                         <div class="header-btn mt-4" style="display: block !important;">
-                            <a href="about.php" class="btn-default btn-highlighted">Read more</a>
+                            <a href="{{ route('about') }}" class="btn-default btn-highlighted">Read more</a>
                         </div>
                     </div>
                 </div>
@@ -122,7 +122,7 @@
                                     <h4>ETP</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="etp.php" data-cursor-text="view">
+                                    <a href="{{ route('etp') }}" data-cursor-text="view">
                                         <figure class="image-anime">
                                             <img src="{{ asset('asset/images/new-images/etp-treatment.webp') }}" alt="">
                                         </figure>
@@ -136,7 +136,7 @@
                                     <h4>STP</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="stp.php" data-cursor-text="view">
+                                    <a href="{{ route('stp') }}" data-cursor-text="view">
                                         <figure class="image-anime">
                                             <img src="{{ asset('asset/images/new-images/stp-tank.webp') }}" alt="">
                                         </figure>
@@ -150,7 +150,7 @@
                                     <h4>ZLD</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="zlr.php" data-cursor-text="view">
+                                    <a href="{{ route('zlr') }}" data-cursor-text="view">
                                         <figure class="image-anime">
                                             <img src="{{ asset('asset/images/new-images/zld.webp') }}" alt="">
                                         </figure>
@@ -164,7 +164,7 @@
                                     <h4>Bio Digester</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="bio-disaster.php" data-cursor-text="view">
+                                    <a href="{{ route('bio-digester') }}" data-cursor-text="view">
                                         <figure class="image-anime">
                                             <img src="{{ asset('asset/images/new-images/bio-gas.webp') }}" alt="">
                                         </figure>
@@ -178,7 +178,7 @@
                                     <h4>GTC</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="grease.php" data-cursor-text="view">
+                                    <a href="{{ route('grease') }}" data-cursor-text="view">
                                         <figure class="image-anime">
                                             <img src="{{ asset('asset/images/new-images/greese-1.webp') }}" alt="">
                                         </figure>
@@ -192,7 +192,7 @@
                                     <h4>ROS</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="reverse-osmosis.php" data-cursor-text="view">
+                                    <a href="{{ route('reverse-osmosis') }}" data-cursor-text="view">
                                         <figure class="image-anime">
                                             <img src="{{ asset('asset/images/new-images/reverse-1.webp') }}" alt="">
                                         </figure>
@@ -206,7 +206,7 @@
                                     <h4>Softener</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="water-softener.php" data-cursor-text="view">
+                                    <a href="{{ route('water-softener') }}" data-cursor-text="view">
                                         <figure class="image-anime">
                                             <img src="{{ asset('asset/images/new-images/softener.webp') }}" alt="">
                                         </figure>
@@ -220,7 +220,7 @@
                                     <h4>ECOSBR</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="ecosbr.php" data-cursor-text="view">
+                                    <a href="{{ route('ecosbr') }}" data-cursor-text="view">
                                         <figure class="image-anime">
                                             <img src="{{ asset('asset/images/new-images/wat-2.webp') }}" alt="">
                                         </figure>
@@ -234,7 +234,7 @@
                                     <h4>Ultra Filter</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="ultra-filter.php" data-cursor-text="view">
+                                    <a href="{{ route('ultra-filter') }}" data-cursor-text="view">
                                         <figure class="image-anime">
                                             <img src="{{ asset('asset/images/new-images/ultra-filtration.webp') }}" alt="">
                                         </figure>
@@ -248,7 +248,7 @@
                                     <h4>Demineralization</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="deminerlization.php" data-cursor-text="view">
+                                    <a href="{{ route('demineralization') }}" data-cursor-text="view">
                                         <figure class="image-anime">
                                             <img src="{{ asset('asset/images/new-images/demineralization-plant.webp') }}" alt="">
                                         </figure>
@@ -262,7 +262,7 @@
                                     <h4>Solar Plant</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="solar-power-plant.php" data-cursor-text="view">
+                                    <a href="{{ route('solar-power-plant') }}" data-cursor-text="view">
                                         <figure class="image-anime">
                                             <img src="{{ asset('asset/images/new-images/ongrid.webp') }}" alt="">
                                         </figure>
@@ -276,7 +276,7 @@
                                     <h4>Bio Gas</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="bio-gas.php" data-cursor-text="view">
+                                    <a href="{{ route('bio-gas') }}" data-cursor-text="view">
                                         <figure class="image-anime">
                                             <img src="{{ asset('asset/images/new-images/Frp-Biogas-Plant-Manufacturer-in-coimbatore.webp') }}"
                                                 alt="">
@@ -291,7 +291,7 @@
                                     <h4>OWC</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="organic-waste.php" data-cursor-text="view">
+                                    <a href="{{ route('organic-waste-converter') }}" data-cursor-text="view">
                                         <figure class="image-anime">
                                             <img src="{{ asset('asset/images/new-images/organic-waste-converter-manufacturer-in-coimbatore.webp') }}"
                                                 alt="">
@@ -306,7 +306,7 @@
                                     <h4>Storage Tank</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="storage.php" data-cursor-text="view">
+                                    <a href="{{ route('storage-tank') }}" data-cursor-text="view">
                                         <figure class="image-anime">
                                             <img src="{{ asset('asset/images/new-images/enamel.webp') }}" alt="">
                                         </figure>
@@ -343,7 +343,7 @@
                             </div>
                             <div class="our-features-content-gold order-lg-1 order-0">
                                 <div class="our-features-body-gold">
-                                    <h3><a href="organic-waste.php">Organic Waste Composter (OWC)</a></h3>
+                                    <h3><a href="{{ route('organic-waste-converter') }}">Organic Waste Composter (OWC)</a></h3>
                                     <p>Organic Waste Composter efficiently transforms food and organic waste into natural
                                         compost.</p>
                                 </div>
@@ -361,7 +361,7 @@
                             </div>
                             <div class="our-features-content-gold order-lg-1 order-0">
                                 <div class="our-features-body-gold">
-                                    <h3><a href="bio-gas.php">Bio Gas Plant</a></h3>
+                                    <h3><a href="{{ route('bio-gas') }}">Bio Gas Plant</a></h3>
                                     <p>Bio gas plant converts organic waste into clean, renewable energy and eco-friendly
                                         fuel.</p>
                                 </div>
@@ -951,6 +951,77 @@
                                                 <div class="author-content-gold">
                                                     <h3>arlene mcCoy</h3>
                                                     <p>Guest Services</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Testimonial Slide End -->
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Testimonial Slider End -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="our-testimonials-gold">
+        <div class="container-fluid">
+            <div class="row no-gutters">
+                <div class="col-lg-5">
+                    <!-- Our Testimonial Image Start -->
+                    <div class="our-testimonials-image-gold">
+                        <figure class="image-anime">
+                            <img src="{{asset('asset/images/new-images/test.webp') }}" alt="">
+                        </figure>
+                    </div>
+                    <!-- Our Testimonial Image End -->
+                </div>
+
+
+                <div class="col-lg-7">
+                    <!-- Our Testimonial Content Start -->
+                    <div class="our-testimonial-content-gold">
+                        <!-- Section Title Start -->
+                        <div class="section-title">
+                            <h3 class="wow fadeInUp">Our Testimonials</h3>
+                            <h2 class="text-anime-style-3" data-cursor="-opaque">Guest experiences that speak louder than words</h2>
+                        </div>
+
+
+                        <!-- Testimonial Slider Start -->
+                        <div class="testimonial-slider-gold">
+                            <div class="swiper">
+                                <div class="swiper-wrapper" data-cursor-text="Drag">
+                                    <!-- Testimonial Slide Start -->
+                                    <div class="swiper-slide">
+                                        <div class="testimonial-item-gold">
+                                            <div class="testimonial-body-gold">
+                                                <div class="testimonial-content-gold">
+                                                    <p>We visited during the summer festival, and every moment was packed with fun. The rides were fantastic, the food was great, and my kids absolutely loved the fireworks show!</p>
+                                                </div>
+                                            </div>
+                                            <div class="testimonial-body-gold">
+                                                <div class="author-content-gold">
+                                                    <h3>Arun Kumar </h3>
+                                                    <p>Guest Services</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Testimonial Slide End -->
+
+
+                                    <!-- Testimonial Slide Start -->
+                                    <div class="swiper-slide">
+                                        <div class="testimonial-item-gold">
+                                            <div class="testimonial-content-gold">
+                                                <p>An amazing experience from start to finish. The staff was friendly, the environment was clean, and everything was well organized. Highly recommended for families!</p>
+                                            </div>
+                                            <div class="testimonial-body-gold">
+                                                <div class="author-content-gold">
+                                                    <h3>Priya Sharma </h3>
+                                                    <p>Visitor</p>
                                                 </div>
                                             </div>
                                         </div>

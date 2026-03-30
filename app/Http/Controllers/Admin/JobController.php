@@ -22,27 +22,44 @@ class JobController extends Controller
                 ->addIndexColumn()
 
                 ->addColumn('resume', function ($row) {
-
                     if ($row->resume) {
-
-                        return '<a href="' . url('public/resume/' . $row->resume) . '" target="_blank" class="btn btn-sm " style="background-color:#17a2b8;color:#fff;">
-                                Download
+                        return '<a href="' . url('public/resume/' . $row->resume) . '" target="_blank" class="btn btn-sm" style="background-color:#17a2b8;color:#fff;">
+                                    Download
                                 </a>';
                     }
-
                     return '-';
                 })
 
-                ->editColumn('created_at', function ($row) {
+                ->addColumn('action', function ($row) {
+                    return '
+                        <button class="btn btn-sm btn-danger deleteJob" data-id="' . $row->id . '">
+                            Delete
+                        </button>
+                    ';
+                })
 
+                ->editColumn('created_at', function ($row) {
                     return $row->created_at->format('d-m-Y');
                 })
 
-                ->rawColumns(['resume'])
+                ->rawColumns(['resume', 'action'])
 
                 ->make(true);
         }
 
         return view('admin.jobs.index');
+    }
+
+    public function destroy($id)
+    {
+        $job = Job::findOrFail($id);
+
+        if ($job->resume && file_exists(public_path('resume/' . $job->resume))) {
+            unlink(public_path('resume/' . $job->resume));
+        }
+
+        $job->delete();
+
+        return response()->json(['success' => true]);
     }
 }

@@ -68,7 +68,7 @@
                                     <img src="{{ asset('asset/images/icon-mail-white.svg') }}" alt="">
                                 </div>
                                 <div class="page-cta-contact-content">
-                                    <p>Email Us: <a href="mailto:info@domainname.com">info@domainname.com</a></p>
+                                    <p>Email Us: <a href="mailto:sales@intellectaqua.com">sales@intellectaqua.com</a></p>
                                 </div>
                             </div>
                         </div>
