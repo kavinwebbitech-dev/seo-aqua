@@ -54,7 +54,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-7">
+                {{-- <div class="col-lg-7">
                     <div class="faq-accordion" id="accordion">
                         <div class="accordion-item wow fadeInUp">
                             <h2 class="accordion-header" id="heading1">
@@ -156,6 +156,96 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div> --}}
+                <div class="col-lg-7">
+                    <div class="faq-accordion" id="accordion">
+
+                        @foreach ($careers as $key => $career)
+                            <div class="accordion-item wow fadeInUp" data-wow-delay="{{ $key * 0.2 }}s">
+
+                                <h2 class="accordion-header" id="heading{{ $career->id }}">
+                                    <button class="accordion-button {{ $key != 0 ? 'collapsed' : '' }}" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#collapse{{ $career->id }}"
+                                        aria-expanded="{{ $key == 0 ? 'true' : 'false' }}"
+                                        aria-controls="collapse{{ $career->id }}">
+
+                                        {{ $career->position }}
+                                    </button>
+                                </h2>
+
+                                <div id="collapse{{ $career->id }}"
+                                    class="accordion-collapse collapse {{ $key == 0 ? 'show' : '' }}"
+                                    aria-labelledby="heading{{ $career->id }}" data-bs-parent="#accordion">
+
+                                    <div class="accordion-body">
+
+                                        <p><strong>Position:</strong> {{ $career->position }}</p>
+
+                                        @if ($career->industry)
+                                            <p><strong>Industry:</strong> {{ $career->industry }}</p>
+                                        @endif
+
+                                        @if ($career->experience)
+                                            <p><strong>Experience:</strong> {{ $career->experience }}</p>
+                                        @endif
+
+                                        @if ($career->salary)
+                                            <p><strong>Salary:</strong> {{ $career->salary }}</p>
+                                        @endif
+
+                                        @if ($career->location)
+                                            <p><strong>Location:</strong> {{ $career->location }}</p>
+                                        @endif
+
+                                        @if ($career->welding_types)
+                                            <p><strong>Welding Types:</strong> {{ $career->welding_types }}</p>
+                                        @endif
+
+                                        @if ($career->working_time)
+                                            <p><strong>Working Time:</strong> {{ $career->working_time }}</p>
+                                        @endif
+
+                                        @if ($career->benefits)
+                                            <p><strong>Benefits:</strong> {{ $career->benefits }}</p>
+                                        @endif
+
+                                        @if ($career->skills)
+                                            <p><strong>Skills:</strong> {{ $career->skills }}</p>
+                                        @endif
+                                        @if ($career->education)
+                                            <p><strong>Education:</strong> {{ $career->education }}</p>
+                                        @endif
+
+                                        @if ($career->description)
+                                            
+                                             <ul>
+                                                @foreach (explode("\n", $career->description) as $line)
+                                                    @if (trim($line))
+                                                        <li>{{ $line }}</li>
+                                                    @endif
+                                                @endforeach
+                                            </ul>
+                                        @endif
+                                        @if ($career->roles_responsibilities)
+                                            <p><strong>Roles & Responsibilities:</strong></p>
+                                            <ul>
+                                                @foreach (explode("\n", $career->roles_responsibilities) as $line)
+                                                    @if (trim($line))
+                                                        <li>{{ $line }}</li>
+                                                    @endif
+                                                @endforeach
+                                            </ul>
+                                        @endif
+
+
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        @endforeach
+
                     </div>
                 </div>
             </div>

@@ -67,7 +67,7 @@
     </style>
     {{-- EXPAND MENU --}}
     @php
-        $manageActive = request()->is('admin/blog*') || request()->is('admin/jobs*') || request()->is('admin/testimonial*') || request()->is('admin/faq*');
+        $manageActive = request()->is('admin/blog*') || request()->is('admin/jobs*') || request()->is('admin/careers*') || request()->is('admin/testimonial*') || request()->is('admin/faq*');
     @endphp
 
     <div class="menu-item {{ $manageActive ? 'active' : '' }}">
@@ -82,6 +82,9 @@
             {{-- <a href="{{ route('review.index') }}" class="{{ request()->is('admin/review*') ? 'active' : '' }}">
                 - Reviews
             </a> --}}
+             <a href="{{ route('careers.index') }}" class="{{ request()->is('admin/careers*') ? 'active' : '' }}">
+                - Careers
+            </a>
 
             <a href="{{ route('jobs.index') }}" class="{{ request()->is('admin/jobs*') ? 'active' : '' }}">
                 - Jobs

@@ -1,6 +1,6 @@
 @extends('frontend.landing-pages.layouts.app')
 
-@section('meta_title', $page->meta_title ?? 'Home')
+@section('meta_title', $page->meta_title ?? 'Intellect Aqua Private Limited Coimbatore')
 @section('meta_description', $page->meta_description ?? '')
 @section('meta_keyword', $page->meta_keyword ?? '')
 

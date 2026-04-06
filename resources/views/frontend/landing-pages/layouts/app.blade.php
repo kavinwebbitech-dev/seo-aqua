@@ -5,10 +5,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <title>@yield('meta_title')</title>
+    <meta name="description" content="@yield('meta_description')">
+    <meta name="keywords" content="@yield('meta_keyword')">
 
-    <title>Intellect Aqua Private Limited Coimbatore</title>
     <link rel="icon" type="image/webp" href="{{ asset('frontend/landing/assets/images/new-images/favicon.webp') }}">
     <!-- CSS FILES -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,8 +37,8 @@
         integrity="sha512-nKXmKvJyiGQy343jatQlzDprflyB5c+tKCzGP3Uq67v+lmzfnZUi/ZT+fc6ITZfSC5HhaBKUIvr/nTLCV+7F+Q=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-        <link rel="canonical" href="{{ request()->url() }}">
-        
+    <link rel="canonical" href="{{ request()->url() }}">
+
     @stack('styles')
 </head>
 
@@ -93,7 +93,7 @@
     <script src="https://cdn.jsdelivr.net/jquery.validation/1.19.5/jquery.validate.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     @stack('scripts')
-   
+
     <script src="{{ asset('frontend/landing/assets/js/jquery.min.js') }}"></script>
     <script src="{{ asset('frontend/landing/assets/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('frontend/landing/assets/js/jquery.sticky.js') }}"></script>
@@ -101,7 +101,7 @@
     <script src="{{ asset('frontend/landing/assets/js/animated-headline.js') }}"></script>
     <script src="{{ asset('frontend/landing/assets/js/modernizr.js') }}"></script>
     <script src="{{ asset('frontend/landing/assets/js/custom.js') }}"></script>
-   
+
 
 </body>
 

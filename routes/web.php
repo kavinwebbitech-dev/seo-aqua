@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\CareerController;
 use App\Http\Controllers\Admin\SitemapRobotsController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Admin\JobController;
@@ -252,7 +253,16 @@ Route::get('/clear-cache', function () {
     Artisan::call('optimize:clear');
     return 'Cache cleared';
 });
+Route::get('/math-captcha', function () {
+    $num1 = rand(1, 20);
+    $num2 = rand(1, 20);
 
+    session(['math_captcha' => $num1 + $num2]);
+
+    return response()->json([
+        'question' => "$num1 + $num2 = ?"
+    ]);
+});
 Route::controller(HomeController::class)->group(function () {
     Route::get('/', 'index')->name('home');
     Route::get('/faq', 'faq')->name('faq');
@@ -261,6 +271,7 @@ Route::controller(HomeController::class)->group(function () {
     Route::get('/service-details/{slug}', 'serviceDetail')->name('service.detail');
     Route::get('/blog/detail/{id}', 'blogDetail')->name('blog.detail');
     Route::post('/enquriy/store', 'enquiryStore')->name('enquiry.store');
+    Route::get('/careers', 'careersPage')->name('careers');
     Route::get('/testimonial', 'testimonialPage')->name('testimonial');
 });
 
@@ -284,6 +295,12 @@ Route::middleware(['admin'])->prefix('admin')->group(function () {
         Route::put('/{id}/update', 'update')->name('update');
         Route::delete('/{id}', 'destroy')->name('delete');
     });
+    Route::get('careers', [CareerController::class, 'index'])->name('careers.index');
+    Route::get('careers/create', [CareerController::class, 'create'])->name('careers.create');
+    Route::post('careers/store', [CareerController::class, 'store'])->name('careers.store');
+    Route::get('careers/edit/{id}', [CareerController::class, 'edit'])->name('careers.edit');
+    Route::put('careers/update/{id}', [CareerController::class, 'update'])->name('careers.update');
+    Route::delete('careers/delete/{id}', [CareerController::class, 'destroy'])->name('careers.destroy');
 
     Route::get('/jobs', [JobController::class, 'index'])->name('jobs.index');
     Route::post('/jobs/{id}', [JobController::class, 'destroy'])->name('jobs.destroy');
@@ -359,7 +376,7 @@ Route::middleware(['admin'])->prefix('admin')->group(function () {
         Route::delete('/delete/{id}', 'destroy')->name('destory');
     });
 
-    // Faqs
+
     Route::prefix('faq')->name('faq.')->controller(FaqController::class)->group(function () {
         Route::get('/list', 'index')->name('index');
         Route::get('/edit', 'edit')->name('edit');

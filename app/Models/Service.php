@@ -10,19 +10,19 @@ class Service extends Model
     protected $guarded = [];
 
 
-    protected static function boot()
-    {
-        parent::boot();
+    // protected static function boot()
+    // {
+    //     parent::boot();
 
-        static::saving(function ($service) {
+    //     static::saving(function ($service) {
 
-            $slug = Str::slug($service->name);
+    //         $slug = Str::slug($service->name);
 
-            $count = self::where('slug', 'LIKE', "{$slug}%")
-                ->where('id', '!=', $service->id)
-                ->count();
+    //         $count = self::where('slug', 'LIKE', "{$slug}%")
+    //             ->where('id', '!=', $service->id)
+    //             ->count();
 
-            $service->slug = $count ? "{$slug}-" . ($count + 1) : $slug;
-        });
-    }
+    //         $service->slug = $count ? "{$slug}-" . ($count + 1) : $slug;
+    //     });
+    // }
 }

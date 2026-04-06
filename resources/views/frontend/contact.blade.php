@@ -147,11 +147,30 @@
                                                 placeholder="E-mail">
                                             <small class="text-danger error-email"></small>
                                         </div>
-                                        <div class="form-group col-md-12 mb-5">
+                                        <div class="form-group col-md-12 mb-4">
                                             <textarea name="message" class="form-control" id="subject" rows="3" placeholder="Write message..."></textarea>
                                             <small class="text-danger error-message"></small>
                                         </div>
                                         <input type="hidden" name="type" value="website">
+
+                                        <div class="form-group col-md-12 mb-4 d-flex align-items-center justify-content-between gap-2">
+                                            <div class="form-group col-md-6">
+                                                <input type="number" name="captcha" class="form-control"
+                                                    placeholder="Enter Answer">
+                                                <small class="text-danger error-captcha"></small>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <input type="text" id="math-question" class="form-control" readonly
+                                                    style="max-width:150px;">
+
+                                                <button type="button" class="btn btn-danger" onclick="loadCaptcha()">
+                                                    ↻
+                                                </button>
+                                            </div>
+
+                                        </div>
+
+
                                         <div class="col-md-12">
                                             <button type="submit"
                                                 class="submit-btn btn-default btn-white btn-highlighted">
@@ -178,6 +197,21 @@
     </div>
 
     @push('scripts')
+        <script>
+            function loadCaptcha() {
+                $.get("{{ url('/math-captcha') }}", function(data) {
+                    $('#math-question').val(data.question);
+                });
+            }
+
+            function refreshCaptcha() {
+                loadCaptcha();
+            }
+
+            $(document).ready(function() {
+                loadCaptcha();
+            });
+        </script>
         <script>
             $(document).ready(function() {
 
@@ -231,6 +265,11 @@
                         $('[name="message"]').addClass('is-invalid');
                         isValid = false;
                     }
+                    if ($('[name="captcha"]').val().trim() === '') {
+                        $('.error-captcha ').text('Captcha is required.');
+                        $('[name="captcha "]').addClass('is-invalid');
+                        isValid = false;
+                    }
 
                     if (!isValid) return;
 
@@ -255,7 +294,8 @@
                                 .fadeIn();
 
                             $form[0].reset();
-
+                             refreshCaptcha();
+                             
                             setTimeout(function() {
                                 $('#successAlert4').fadeOut();
                             }, 4000);
@@ -284,6 +324,11 @@
                                     $('.error-message').text(errors.message[0]);
                                     $('[name="message"]').addClass('is-invalid');
                                 }
+                                if (errors.captcha) {
+                                    $('.error-captcha').text(errors.captcha[0]);
+                                    $('[name="captcha"]').addClass('is-invalid');
+                                }
+
                             } else {
                                 alert("Something went wrong. Please try again.");
                             }

@@ -12,6 +12,7 @@ use App\Models\Plan;
 use App\Models\Review;
 use App\Models\Service;
 use App\Models\Job;
+use App\Models\Career;
 use App\Models\Testimonial;
 use Exception;
 use Illuminate\Http\Request;
@@ -38,8 +39,12 @@ class HomeController extends Controller
 
         return view('frontend.testimonial', compact('testimonials'));
     }
+    public function careersPage()
+    {
+        $careers = Career::where('status', 1)->latest()->get();
+        return view('frontend.careers', compact('careers'));
+    }
 
-    
     public function jobApply(Request $request)
     {
         $request->validate([
@@ -249,8 +254,20 @@ class HomeController extends Controller
                 'max:1000',
                 'not_regex:/<[^>]*>/'
             ],
+            'captcha' => 'required|numeric'
         ]);
+        // Check math captcha
+        if ((int)$request->captcha !== session('math_captcha')) {
+            return response()->json([
+                'status' => false,
+                'errors' => [
+                    'captcha' => ['Wrong answer']
+                ]
+            ], 422);
+        }
 
+        // clear captcha
+        session()->forget('math_captcha');
         Enquiry::create([
             'name'    => $validated['name'],
             'email'   => $validated['email'],
