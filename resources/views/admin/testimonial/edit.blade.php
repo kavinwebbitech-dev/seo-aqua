@@ -1,5 +1,4 @@
 @extends('admin.layouts.app')
-@section('title', 'Edit Testimonial')
 
 @section('content')
 
@@ -8,74 +7,46 @@
     <!-- Breadcrumb -->
     <nav aria-label="breadcrumb" class="mb-4">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item">
-                <a href="{{ route('admin.index') }}">Dashboard</a>
-            </li>
-            <li class="breadcrumb-item">
-                <a href="{{ route('testimonial.index') }}">Testimonials</a>
-            </li>
-            <li class="breadcrumb-item active">Edit</li>
+            <li class="breadcrumb-item"><a href="{{ route('admin.index') }}">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('testimonial.index') }}">Testimonials</a></li>
+            <li class="breadcrumb-item active">Edit Testimonial</li>
         </ol>
     </nav>
 
-    <div class="card-custom p-4">
+    <div class="card-custom">
+        <h4 class="mb-4">Edit Testimonial</h4>
 
-        <h4 class="mb-3">Edit Testimonial</h4>
-
-        <form action="{{ route('testimonial.update', $data->id) }}" method="POST" enctype="multipart/form-data">
+        <form method="POST" id="testimonialForm"
+              action="{{ route('testimonial.update', $testimonial->id) }}">
             @csrf
+            @method('POST') {{-- since your route uses POST --}}
 
-            <!-- Name -->
             <div class="mb-3">
-                <label>Name *</label>
-                <input type="text" name="name" class="form-control"
-                       value="{{ old('name', $data->name) }}" required>
+                <label class="form-label">Video Iframe <span class="text-danger">*</span></label>
+                <textarea name="video_iframe"
+                    class="form-control @error('video_iframe') is-invalid @enderror"
+                    rows="4">{{ old('video_iframe', $testimonial->video_iframe) }}</textarea>
+
+                @error('video_iframe')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
             </div>
 
-            <!-- Designation -->
             <div class="mb-3">
-                <label>Designation</label>
-                <input type="text" name="designation" class="form-control"
-                       value="{{ old('designation', $data->designation) }}">
-            </div>
-
-            <!-- Message -->
-            <div class="mb-3">
-                <label>Message *</label>
-                <textarea name="message" rows="4" class="form-control" required>{{ old('message', $data->message) }}</textarea>
-            </div>
-
-            <!-- Image -->
-            {{-- <div class="mb-3">
-                <label>Image</label>
-                <input type="file" name="image" class="form-control" id="imageInput">
-
-                @if($data->image)
-                    <div class="mt-2">
-                        <img src="{{ asset($data->image) }}"
-                             width="70" height="70"
-                             style="border-radius:50%;">
-                    </div>
-                @endif
-
-                <img id="preview" style="margin-top:10px;display:none;width:70px;height:70px;border-radius:50%;">
-            </div> --}}
-
-            <!-- Status -->
-            <div class="mb-3">
-                <label>Status *</label>
-                <select name="status" class="form-control">
-                    <option value="1" {{ $data->status == 1 ? 'selected' : '' }}>Active</option>
-                    <option value="0" {{ $data->status == 0 ? 'selected' : '' }}>Inactive</option>
+                <label class="form-label">Status <span class="text-danger">*</span></label>
+                <select name="status" class="form-select @error('status') is-invalid @enderror">
+                    <option value="1" {{ $testimonial->status == 1 ? 'selected' : '' }}>Active</option>
+                    <option value="0" {{ $testimonial->status == 0 ? 'selected' : '' }}>Inactive</option>
                 </select>
+
+                @error('status')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
             </div>
 
-            <!-- Submit -->
-            <button class="btn btn-success">Update</button>
-            <a href="{{ route('testimonial.index') }}" class="btn btn-secondary">Back</a>
+            <button type="submit" class="btn btn-primary">Update Testimonial</button>
 
         </form>
-
     </div>
 
 </div>
@@ -85,13 +56,36 @@
 
 @section('scripts')
 <script>
-document.getElementById('imageInput').onchange = function (evt) {
-    let [file] = this.files;
-    if (file) {
-        let preview = document.getElementById('preview');
-        preview.src = URL.createObjectURL(file);
-        preview.style.display = 'block';
-    }
-};
+$(document).ready(function() {
+
+    $('#testimonialForm').validate({
+        rules: {
+            video_iframe: {
+                required: true
+            },
+            status: {
+                required: true
+            }
+        },
+
+        messages: {
+            video_iframe: {
+                required: "Please enter iframe code"
+            }
+        },
+
+        errorClass: 'text-danger',
+        errorElement: 'div',
+
+        highlight: function(element) {
+            $(element).addClass('is-invalid');
+        },
+
+        unhighlight: function(element) {
+            $(element).removeClass('is-invalid');
+        }
+    });
+
+});
 </script>
 @endsection

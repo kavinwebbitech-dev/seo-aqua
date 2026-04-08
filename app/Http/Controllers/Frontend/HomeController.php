@@ -83,9 +83,6 @@ class HomeController extends Controller
             1
         );
 
-        // -------------------------------------------------------
-        // Send email WITH resume attachment using SMTP
-        // -------------------------------------------------------
         $to = "hr@intellectaqua.com";
 
         Mail::send([], [], function ($message) use ($request, $filePath, $resumeName, $to) {
@@ -109,6 +106,21 @@ class HomeController extends Controller
                 ]);
             }
         });
+
+        Mail::send([], [], function ($message) use ($request) {
+
+            $message->to($request->email)
+                ->from('sales@intellectaqua.com', 'Intellect Aqua')
+                ->subject('Thank You for Your Enquiry')
+                ->html("
+                <p>Hi {$request->name},</p>
+                <p>Thank you for your application. We have received your submission and our team will review it and get back to you soon.</p>
+                <br>
+                <p><strong>Your Message:</strong></p>
+                <p>{$request->subject}</p>
+            ");
+        });
+
 
         return response()->json([
             'status'  => 200,
@@ -150,98 +162,20 @@ class HomeController extends Controller
     }
 
 
-    public function blogDetail($id)
+    public function blogDetail($slug)
     {
-        try {
-            $blogId = decrypt($id);
-        } catch (\Exception $e) {
-            abort(404);
-        }
-        $blog = Blog::findOrFail($blogId);
-        $blogs = Blog::whereNotIn('id', [$blog->id])->where('status', 1)->latest()->get();
+        $blog = Blog::where('slug', $slug)
+            ->where('status', 1)
+            ->firstOrFail();
+
+        $blogs = Blog::where('id', '!=', $blog->id)
+            ->where('status', 1)
+            ->latest()
+            ->get();
+
         return view('frontend.blog-detail', compact('blog', 'blogs'));
     }
 
-    // public function enquiryStore(Request $request)
-    // {
-    //     $validated = $request->validate([
-    //         'name' => 'required|string|max:255',
-    //         'email' => 'required|email|max:255',
-    //         'phone' => 'required|digits_between:7,15',
-    //         'message' => [
-    //             'required',
-    //             'min:5',
-    //             'max:1000',
-    //             'not_regex:/<[^>]*>/'
-    //         ],
-    //     ]);
-
-    //     Enquiry::create([
-    //         'name'    => $validated['name'],
-    //         'email'   => $validated['email'],
-    //         'phone'   => $validated['phone'],
-    //         'message' => $validated['message'],
-    //         'type' => $request->type,
-    //     ]);
-
-    //     storeNotification(
-    //         'New Enquiry Received',
-    //         'You have received a new enquiry',
-    //         'enquiry',
-    //         1
-    //     );
-    //     try {
-    //         $to = "sales@intellectaqua.com"; // change admin email
-    //         $subject = "New Enquiry Received";
-
-    //         $messageBody = "
-    //         <h2>New Enquiry</h2>
-    //         <p><strong>Name:</strong> {$validated['name']}</p>
-    //         <p><strong>Email:</strong> {$validated['email']}</p>
-    //         <p><strong>Phone:</strong> {$validated['phone']}</p>
-    //         <p><strong>Message:</strong> {$validated['message']}</p>
-    //         <p><strong>Type:</strong> {$request->type}</p>
-    //     ";
-
-    //         $headers  = "MIME-Version: 1.0" . "\r\n";
-    //         $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
-    //         $headers .= "From: Intellect Aqua <sales@intellectaqua.com>\r\n"; // must be valid domain email
-    //         $headers .= "Reply-To: {$validated['email']}\r\n";
-
-    //         mail($to, $subject, $messageBody, $headers);
-
-    //         // ✅ AUTO REPLY TO USER
-    //         $userSubject = "Thank You for Your Enquiry";
-
-    //         $userMessage = "
-    //         <p>Hi {$validated['name']},</p>
-    //         <p>Thank you for contacting us. We have received your enquiry and will get back to you soon.</p>
-    //         <br>
-    //         <p><strong>Your Message:</strong></p>
-    //         <p>{$validated['message']}</p>
-    //     ";
-
-    //         mail($validated['email'], $userSubject, $userMessage, $headers);
-    //     } catch (\Throwable $e) {
-    //         Log::error('Core Mail Error: ' . $e->getMessage());
-    //     }
-    //     try {
-    //         $response = Http::timeout(10)->post('https://webbitech.com/api/form/submit', [
-    //             'name'    => $validated['name'],
-    //             'email'   => $validated['email'],
-    //             'phone'   => $validated['phone'],
-    //             'message' => $validated['message'],
-    //             'type'    => $request->type,
-    //             'project_type' => "dm",
-    //         ]);
-    //     } catch (\Throwable $e) {
-    //         Log::error('Error sending enquiry: ' . $e->getMessage());
-    //     }
-    //     return response()->json([
-    //         'status' => true,
-    //         'message' => 'Your enquiry has been submitted successfully!'
-    //     ]);
-    // }
     public function enquiryStore(Request $request)
     {
         $validated = $request->validate([
@@ -286,9 +220,6 @@ class HomeController extends Controller
         try {
             $to = "sales@intellectaqua.com";
 
-            // -------------------------------------------------------
-            // ADMIN MAIL (SMTP)
-            // -------------------------------------------------------
             Mail::send([], [], function ($message) use ($validated, $request, $to) {
 
                 $message->to($to)
@@ -305,9 +236,6 @@ class HomeController extends Controller
                 ");
             });
 
-            // -------------------------------------------------------
-            // AUTO REPLY TO USER (SMTP)
-            // -------------------------------------------------------
             Mail::send([], [], function ($message) use ($validated) {
 
                 $message->to($validated['email'])
@@ -323,22 +251,6 @@ class HomeController extends Controller
             });
         } catch (\Throwable $e) {
             Log::error('Mail Error: ' . $e->getMessage());
-        }
-
-        // -------------------------------------------------------
-        // API CALL (UNCHANGED)
-        // -------------------------------------------------------
-        try {
-            $response = Http::timeout(10)->post('https://webbitech.com/api/form/submit', [
-                'name'    => $validated['name'],
-                'email'   => $validated['email'],
-                'phone'   => $validated['phone'],
-                'message' => $validated['message'],
-                'type'    => $request->type,
-                'project_type' => "dm",
-            ]);
-        } catch (\Throwable $e) {
-            Log::error('Error sending enquiry: ' . $e->getMessage());
         }
 
         return response()->json([

@@ -38,7 +38,7 @@
                         <div class="post-item wow fadeInUp" data-wow-delay="0.2s">
 
                             <div class="post-featured-image">
-                                <a href="{{ route('blog.detail', encrypt($blog->id)) }}" data-cursor-text="View">
+                                <a href="{{ route('blog.detail', $blog->slug) }}" data-cursor-text="View">
                                     <figure class="image-anime">
                                         <img src="{{ asset($blog->image ?? 'asset/images/default-blog.webp') }}"
                                             alt="{{ $blog->title ?? 'Blog Image' }}">
@@ -51,8 +51,8 @@
 
                                     {{-- Blog Title --}}
                                     <h2 class="text-center">
-                                        <a href="{{ route('blog.detail', encrypt($blog->id)) }}">
-                                            {{ \Illuminate\Support\Str::limit($blog->title, 80) }}
+                                        <a href="{{ route('blog.detail', $blog->slug) }}">
+                                            {{ $blog->title ?? 'Untitled Blog' }}
                                         </a>
                                     </h2>
 
@@ -63,7 +63,7 @@
                                             {{ \Carbon\Carbon::parse($blog->created_at)->format('M d, Y') }}
                                         </p>
                                         <div class="post-item-btn">
-                                            <a href="{{ route('blog.detail', encrypt($blog->id)) }}" class="readmore-btn">
+                                            <a href="{{ route('blog.detail', $blog->slug) }}" class="readmore-btn">
                                                 read more
                                             </a>
                                         </div>

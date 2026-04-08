@@ -341,10 +341,12 @@ namespace App\Models {
      * @property string|null $extra_content
      * @property string|null $description
      * @property string|null $image
+     * @property string $slug
      * @property string|null $title
      * @property int $id
      * @method static \Illuminate\Database\Eloquent\Builder<Blog>|Blog whereId($value)
      * @method static \Illuminate\Database\Eloquent\Builder<Blog>|Blog whereTitle($value)
+     * @method static \Illuminate\Database\Eloquent\Builder<Blog>|Blog whereSlug($value)
      * @method static \Illuminate\Database\Eloquent\Builder<Blog>|Blog whereImage($value)
      * @method static \Illuminate\Database\Eloquent\Builder<Blog>|Blog whereDescription($value)
      * @method static \Illuminate\Database\Eloquent\Builder<Blog>|Blog whereExtraContent($value)
@@ -3685,11 +3687,13 @@ namespace App\Models {
      * @property \Illuminate\Support\Carbon|null $created_at
      * @property boolean $status
      * @property string|null $image
-     * @property string $message
+     * @property string|null $message
      * @property string|null $designation
-     * @property string $name
+     * @property string|null $name
+     * @property string|null $video_iframe
      * @property int $id
      * @method static \Illuminate\Database\Eloquent\Builder<Testimonial>|Testimonial whereId($value)
+     * @method static \Illuminate\Database\Eloquent\Builder<Testimonial>|Testimonial whereVideoIframe($value)
      * @method static \Illuminate\Database\Eloquent\Builder<Testimonial>|Testimonial whereName($value)
      * @method static \Illuminate\Database\Eloquent\Builder<Testimonial>|Testimonial whereDesignation($value)
      * @method static \Illuminate\Database\Eloquent\Builder<Testimonial>|Testimonial whereMessage($value)

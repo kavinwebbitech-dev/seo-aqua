@@ -14,6 +14,7 @@ class Testimonial extends Model
     protected $fillable = [
         'name',
         'designation',
+        'video_iframe',
         'message',
         'image',
         'status',

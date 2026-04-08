@@ -269,7 +269,7 @@ Route::controller(HomeController::class)->group(function () {
     Route::get('/blog', 'blog')->name('blog');
     Route::post('/job-apply', 'jobApply')->name('job.apply');
     Route::get('/service-details/{slug}', 'serviceDetail')->name('service.detail');
-    Route::get('/blog/detail/{id}', 'blogDetail')->name('blog.detail');
+    Route::get('/blog/detail/{slug}', 'blogDetail')->name('blog.detail');
     Route::post('/enquriy/store', 'enquiryStore')->name('enquiry.store');
     Route::get('/careers', 'careersPage')->name('careers');
     Route::get('/testimonial', 'testimonialPage')->name('testimonial');

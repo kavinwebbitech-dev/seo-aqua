@@ -116,21 +116,35 @@
             <div class="gallery-slider">
                 <div class="swiper myProducts">
                     <div class="swiper-wrapper">
-                        <div class="swiper-slide">
-                            <div class="service-item-gold wow fadeInUp">
+                         <div class="swiper-slide">
+                            <div class="service-item-gold wow fadeInUp" data-wow-delay="0.2s">
                                 <div class="service-body-gold">
-                                    <h4>ETP</h4>
+                                    <h4>ROS</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="{{ route('etp') }}" data-cursor-text="view">
+                                    <a href="{{ route('reverse-osmosis') }}" data-cursor-text="view">
                                         <figure class="image-anime">
-                                            <img src="{{ asset('asset/images/new-images/etp-treatment.webp') }}" alt="">
+                                            <img src="{{ asset('asset/images/new-images/reverse-1.webp') }}" alt="">
                                         </figure>
                                     </a>
                                 </div>
                             </div>
                         </div>
-                        <div class="swiper-slide">
+                         <div class="swiper-slide">
+                            <div class="service-item-gold wow fadeInUp" data-wow-delay="0.4s">
+                                <div class="service-body-gold">
+                                    <h4>Softener</h4>
+                                </div>
+                                <div class="service-image-gold">
+                                    <a href="{{ route('water-softener') }}" data-cursor-text="view">
+                                        <figure class="image-anime">
+                                            <img src="{{ asset('asset/images/new-images/softener.webp') }}" alt="">
+                                        </figure>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="swiper-slide">
                             <div class="service-item-gold wow fadeInUp" data-wow-delay="0.2s">
                                 <div class="service-body-gold">
                                     <h4>STP</h4>
@@ -145,84 +159,14 @@
                             </div>
                         </div>
                         <div class="swiper-slide">
-                            <div class="service-item-gold wow fadeInUp" data-wow-delay="0.4s">
-                                <div class="service-body-gold">
-                                    <h4>ZLD</h4>
-                                </div>
-                                <div class="service-image-gold">
-                                    <a href="{{ route('zlr') }}" data-cursor-text="view">
-                                        <figure class="image-anime">
-                                            <img src="{{ asset('asset/images/new-images/zld.webp') }}" alt="">
-                                        </figure>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="service-item-gold wow fadeInUp" data-wow-delay="0.4s">
-                                <div class="service-body-gold">
-                                    <h4>Bio Digester</h4>
-                                </div>
-                                <div class="service-image-gold">
-                                    <a href="{{ route('bio-digester') }}" data-cursor-text="view">
-                                        <figure class="image-anime">
-                                            <img src="{{ asset('asset/images/new-images/bio-gas.webp') }}" alt="">
-                                        </figure>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
                             <div class="service-item-gold wow fadeInUp">
                                 <div class="service-body-gold">
-                                    <h4>GTC</h4>
+                                    <h4>ETP</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="{{ route('grease') }}" data-cursor-text="view">
+                                    <a href="{{ route('etp') }}" data-cursor-text="view">
                                         <figure class="image-anime">
-                                            <img src="{{ asset('asset/images/new-images/greese-1.webp') }}" alt="">
-                                        </figure>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="service-item-gold wow fadeInUp" data-wow-delay="0.2s">
-                                <div class="service-body-gold">
-                                    <h4>ROS</h4>
-                                </div>
-                                <div class="service-image-gold">
-                                    <a href="{{ route('reverse-osmosis') }}" data-cursor-text="view">
-                                        <figure class="image-anime">
-                                            <img src="{{ asset('asset/images/new-images/reverse-1.webp') }}" alt="">
-                                        </figure>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="service-item-gold wow fadeInUp" data-wow-delay="0.4s">
-                                <div class="service-body-gold">
-                                    <h4>Softener</h4>
-                                </div>
-                                <div class="service-image-gold">
-                                    <a href="{{ route('water-softener') }}" data-cursor-text="view">
-                                        <figure class="image-anime">
-                                            <img src="{{ asset('asset/images/new-images/softener.webp') }}" alt="">
-                                        </figure>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="service-item-gold wow fadeInUp" data-wow-delay="0.4s">
-                                <div class="service-body-gold">
-                                    <h4>ECOSBR</h4>
-                                </div>
-                                <div class="service-image-gold">
-                                    <a href="{{ route('ecosbr') }}" data-cursor-text="view">
-                                        <figure class="image-anime">
-                                            <img src="{{ asset('asset/images/new-images/wat-2.webp') }}" alt="">
+                                            <img src="{{ asset('asset/images/new-images/etp-treatment.webp') }}" alt="">
                                         </figure>
                                     </a>
                                 </div>
@@ -245,12 +189,41 @@
                         <div class="swiper-slide">
                             <div class="service-item-gold wow fadeInUp" data-wow-delay="0.4s">
                                 <div class="service-body-gold">
-                                    <h4>Demineralization</h4>
+                                    <h4>ZLD</h4>
                                 </div>
                                 <div class="service-image-gold">
-                                    <a href="{{ route('demineralization') }}" data-cursor-text="view">
+                                    <a href="{{ route('zlr') }}" data-cursor-text="view">
                                         <figure class="image-anime">
-                                            <img src="{{ asset('asset/images/new-images/demineralization-plant.webp') }}" alt="">
+                                            <img src="{{ asset('asset/images/new-images/zld.webp') }}" alt="">
+                                        </figure>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="swiper-slide">
+                            <div class="service-item-gold wow fadeInUp" data-wow-delay="0.4s">
+                                <div class="service-body-gold">
+                                    <h4>OWC</h4>
+                                </div>
+                                <div class="service-image-gold">
+                                    <a href="{{ route('organic-waste-converter') }}" data-cursor-text="view">
+                                        <figure class="image-anime">
+                                            <img src="{{ asset('asset/images/new-images/organic-waste-converter-manufacturer-in-coimbatore.webp') }}"
+                                                alt="">
+                                        </figure>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="service-item-gold wow fadeInUp" data-wow-delay="0.4s">
+                                <div class="service-body-gold">
+                                    <h4>Bio Digester</h4>
+                                </div>
+                                <div class="service-image-gold">
+                                    <a href="{{ route('bio-digester') }}" data-cursor-text="view">
+                                        <figure class="image-anime">
+                                            <img src="{{ asset('asset/images/new-images/bio-gas.webp') }}" alt="">
                                         </figure>
                                     </a>
                                 </div>
@@ -271,6 +244,51 @@
                             </div>
                         </div>
                         <div class="swiper-slide">
+                            <div class="service-item-gold wow fadeInUp">
+                                <div class="service-body-gold">
+                                    <h4>GTC</h4>
+                                </div>
+                                <div class="service-image-gold">
+                                    <a href="{{ route('grease') }}" data-cursor-text="view">
+                                        <figure class="image-anime">
+                                            <img src="{{ asset('asset/images/new-images/greese-1.webp') }}" alt="">
+                                        </figure>
+                                    </a>
+                                </div>
+                            </div>
+                        </div> 
+                       
+                        <div class="swiper-slide">
+                            <div class="service-item-gold wow fadeInUp" data-wow-delay="0.4s">
+                                <div class="service-body-gold">
+                                    <h4>ECOSBR</h4>
+                                </div>
+                                <div class="service-image-gold">
+                                    <a href="{{ route('ecosbr') }}" data-cursor-text="view">
+                                        <figure class="image-anime">
+                                            <img src="{{ asset('asset/images/new-images/wat-2.webp') }}" alt="">
+                                        </figure>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <div class="swiper-slide">
+                            <div class="service-item-gold wow fadeInUp" data-wow-delay="0.4s">
+                                <div class="service-body-gold">
+                                    <h4>Demineralization</h4>
+                                </div>
+                                <div class="service-image-gold">
+                                    <a href="{{ route('demineralization') }}" data-cursor-text="view">
+                                        <figure class="image-anime">
+                                            <img src="{{ asset('asset/images/new-images/demineralization-plant.webp') }}" alt="">
+                                        </figure>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
                             <div class="service-item-gold wow fadeInUp" data-wow-delay="0.4s">
                                 <div class="service-body-gold">
                                     <h4>Bio Gas</h4>
@@ -285,21 +303,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="swiper-slide">
-                            <div class="service-item-gold wow fadeInUp" data-wow-delay="0.4s">
-                                <div class="service-body-gold">
-                                    <h4>OWC</h4>
-                                </div>
-                                <div class="service-image-gold">
-                                    <a href="{{ route('organic-waste-converter') }}" data-cursor-text="view">
-                                        <figure class="image-anime">
-                                            <img src="{{ asset('asset/images/new-images/organic-waste-converter-manufacturer-in-coimbatore.webp') }}"
-                                                alt="">
-                                        </figure>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+                       
                         <div class="swiper-slide">
                             <div class="service-item-gold wow fadeInUp" data-wow-delay="0.4s">
                                 <div class="service-body-gold">
@@ -322,61 +326,7 @@
         </div>
     </div>
 
-    <div class="our-features-gold">
-        <div class="container">
-            <div class="row section-row">
-                <div class="col-lg-12">
-                    <div class="section-title section-title-center">
-                        <h3 class="wow fadeInUp">Featured Attractions</h3>
-                        <h2 class="text-anime-style-3" data-cursor="-opaque">Renewable Energy</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="our-features-list-gold">
-                        <div class="our-features-item-gold">
-                            <div class="our-features-image-gold order-lg-0 order-1">
-                                <figure class="image-anime reveal">
-                                    <img src="{{ asset('asset/images/new-images/food-weaste.webp') }}" alt="">
-                                </figure>
-                            </div>
-                            <div class="our-features-content-gold order-lg-1 order-0">
-                                <div class="our-features-body-gold">
-                                    <h3><a href="{{ route('organic-waste-converter') }}">Organic Waste Composter (OWC)</a></h3>
-                                    <p>Organic Waste Composter efficiently transforms food and organic waste into natural
-                                        compost.</p>
-                                </div>
-                                <div class="icon-box">
-                                    <img src="{{ asset('asset/images/icon-our-features-1-gold.svg') }}" alt="">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="our-features-item-gold">
-                            <div class="our-features-image-gold order-lg-0 order-1">
-                                <figure class="image-anime reveal">
-                                    <img src="{{ asset('asset/images/new-images/bio-gas.webp') }}" alt="">
-                                </figure>
-                            </div>
-                            <div class="our-features-content-gold order-lg-1 order-0">
-                                <div class="our-features-body-gold">
-                                    <h3><a href="{{ route('bio-gas') }}">Bio Gas Plant</a></h3>
-                                    <p>Bio gas plant converts organic waste into clean, renewable energy and eco-friendly
-                                        fuel.</p>
-                                </div>
-                                <div class="icon-box">
-                                    <img src="{{ asset('asset/images/icon-our-features-2-gold.svg') }}" alt="">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="our-features">
+    <div class="our-features pt-0">
         <div class="container">
             <div class="row section-row">
                 <div class="col-lg-12">
@@ -442,6 +392,60 @@
                             </div>
                             <div class="feature-item-btn">
                                 <a href="#0" class="readmore-btn">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="our-features-gold">
+        <div class="container">
+            <div class="row section-row">
+                <div class="col-lg-12">
+                    <div class="section-title section-title-center">
+                        <h3 class="wow fadeInUp">Featured Attractions</h3>
+                        <h2 class="text-anime-style-3" data-cursor="-opaque">Renewable Energy</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="our-features-list-gold">
+                        <div class="our-features-item-gold">
+                            <div class="our-features-image-gold order-lg-0 order-1">
+                                <figure class="image-anime reveal">
+                                    <img src="{{ asset('asset/images/new-images/food-weaste.webp') }}" alt="">
+                                </figure>
+                            </div>
+                            <div class="our-features-content-gold order-lg-1 order-0">
+                                <div class="our-features-body-gold">
+                                    <h3><a href="{{ route('organic-waste-converter') }}">Organic Waste Composter (OWC)</a></h3>
+                                    <p>Organic Waste Composter efficiently transforms food and organic waste into natural
+                                        compost.</p>
+                                </div>
+                                <div class="icon-box">
+                                    <img src="{{ asset('asset/images/icon-our-features-1-gold.svg') }}" alt="">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="our-features-item-gold">
+                            <div class="our-features-image-gold order-lg-0 order-1">
+                                <figure class="image-anime reveal">
+                                    <img src="{{ asset('asset/images/new-images/bio-gas.webp') }}" alt="">
+                                </figure>
+                            </div>
+                            <div class="our-features-content-gold order-lg-1 order-0">
+                                <div class="our-features-body-gold">
+                                    <h3><a href="{{ route('bio-gas') }}">Bio Gas Plant</a></h3>
+                                    <p>Bio gas plant converts organic waste into clean, renewable energy and eco-friendly
+                                        fuel.</p>
+                                </div>
+                                <div class="icon-box">
+                                    <img src="{{ asset('asset/images/icon-our-features-2-gold.svg') }}" alt="">
+                                </div>
                             </div>
                         </div>
                     </div>

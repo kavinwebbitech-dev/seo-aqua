@@ -7,6 +7,7 @@ use App\Models\Blog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Yajra\DataTables\DataTables;
+use Illuminate\Support\Str;
 
 class BlogController extends Controller
 {
@@ -106,6 +107,10 @@ class BlogController extends Controller
             'status'        => 'required|boolean',
         ]);
 
+        $slug = Str::slug($request->title);
+        $count = Blog::where('slug', 'LIKE', "{$slug}%")->count();
+        $slug = $count ? "{$slug}-{$count}" : $slug;
+
         $imagePath = null;
 
         if ($request->hasFile('image')) {
@@ -124,6 +129,7 @@ class BlogController extends Controller
 
         Blog::create([
             'title'        => $request->title,
+            'slug'         => $slug,
             'description'    => $request->description,
             'extra_content'    => $request->extra_content,
             'tags'             => $request->tags,   // comma separated tags
@@ -171,6 +177,11 @@ class BlogController extends Controller
         ]);
         $blog = Blog::find($id);
 
+        $slug = Str::slug($request->title);
+        $count = Blog::where('slug', 'LIKE', "{$slug}%")->count();
+        $slug = $count ? "{$slug}-{$count}" : $slug;
+
+
         $imagePath = $blog->image;
 
         if ($request->hasFile('image')) {
@@ -194,6 +205,7 @@ class BlogController extends Controller
 
         $blog->update([
             'title'        => $request->title,
+            'slug'         => $slug,
             'description'    => $request->description,
             'extra_content'    => $request->extra_content,
             'tags'             => $request->tags,   // comma separated tags

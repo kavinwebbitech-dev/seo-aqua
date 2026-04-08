@@ -15,8 +15,7 @@
     <meta name="keywords" content="@yield('meta_keyword', 'default,keywords')">
 
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('asset/images/new-images/favicon.webp') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com/">
-    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&amp;display=swap" rel="stylesheet">
     <!-- Bootstrap Css -->
     <link href="{{ asset('asset/css/bootstrap.min.css') }}" rel="stylesheet" media="screen">
@@ -42,11 +41,135 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="canonical" href="{{ request()->url() }}">
-    
     @stack('styles')
+
+    <style>
+        
+
+/* Floating call btn */
+
+a {
+  text-decoration: none;
+}
+
+.floating_btn {
+  position: fixed;
+  bottom: 15px;
+  right: 10px;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+@keyframes pulsing {
+  to {
+    box-shadow: 0 0 0 30px rgba(232, 76, 61, 0);
+  }
+}
+
+.contact_icon {
+  background-color: #42db87;
+  color: #fff;
+  width: 60px;
+  height: 60px;
+  font-size: 30px;
+  border-radius: 50px;
+  text-align: center;
+  box-shadow: 2px 2px 3px #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translatey(0px);
+  animation: pulse 1.5s infinite;
+  box-shadow: 0 0 0 0 #42db87;
+  -webkit-animation: pulsing 1.25s infinite cubic-bezier(0.66, 0, 0, 1);
+  -moz-animation: pulsing 1.25s infinite cubic-bezier(0.66, 0, 0, 1);
+  -ms-animation: pulsing 1.25s infinite cubic-bezier(0.66, 0, 0, 1);
+  animation: pulsing 1.25s infinite cubic-bezier(0.66, 0, 0, 1);
+  font-weight: normal;
+  font-family: sans-serif;
+  text-decoration: none !important;
+  transition: all 300ms ease-in-out;
+}
+
+
+.text_icon {
+  margin-top: 8px;
+  color: #707070;
+  font-size: 13px;
+}
+
+
+
+.float {
+  position: fixed;
+  width: 50px;
+  height: 50px;
+  bottom: 138px;
+  right: 34px;
+  background-color: #197bff;
+  color: #FFF;
+  border-radius: 50px;
+  text-align: center;
+  font-size: 30px;
+  z-index: 100;
+      display: flex;
+    justify-content: center;
+    align-items: center; 
+}
+
+.float i { 
+    font-size: 24px;
+  }
+
+.my-float {
+  margin-top: 16px;
+}
+
+.bounce {
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+  0%,
+  25%,
+  50%,
+  75%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-20px);
+  }
+
+  60% {
+    transform: translateY(-12px);
+  }
+}
+
+    </style>
 </head>
 
 <body>
+
+    <a href="tel:+919585975551" class="float bounce" target="_blank">
+        <i class="fa-solid fa-phone-volume"></i>
+    </a>
+
+    <div class="floating_btn">
+        <a target="_blank" href="https://wa.me/+919585975551">
+            <div class="contact_icon">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+        </a>
+    </div>
+    
 
     @include('frontend.partials.header')
 

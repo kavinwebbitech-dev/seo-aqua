@@ -8,7 +8,7 @@
     <div class="page-header parallaxie">
         <div class="container">
             <div class="row">
-                <span class="text-center">{{ \Carbon\Carbon::parse($blog->created_at)->format('M d-Y') }}</span>
+                <span class="text-center" style="color: white">{{ \Carbon\Carbon::parse($blog->created_at)->format('M d-Y') }}</span>
                 <div class="col-lg-12">
                     <div class="page-header-box">
                         <h1 class="text-anime-style-3" data-cursor="-opaque">Blog</h1>
